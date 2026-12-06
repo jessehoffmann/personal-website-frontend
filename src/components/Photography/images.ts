@@ -62,6 +62,12 @@ export const avifSrcSet = (name: string) => toSrcSet(avifByName.get(name))
 /** `srcset` value listing grid thumbnail AVIFs for a photo. */
 export const thumbSrcSet = (name: string) => toSrcSet(thumbByName.get(name))
 
+/** Largest AVIF for a photo, used once the viewer is zoomed in. */
+export const fullSizeSrc = (name: string) => {
+    const sources = avifByName.get(name)
+    return sources ? sources[sources.length - 1].url : ''
+}
+
 /** Single WebP used as the <img> src for browsers without AVIF. */
 export const fallbackSrc = (name: string) => fallbackByName.get(name) ?? ''
 

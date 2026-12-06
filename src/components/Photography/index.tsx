@@ -22,6 +22,7 @@ import { photographyIntro, photos, type Photo } from './data'
 import {
     avifSrcSet,
     fallbackSrc,
+    fullSizeSrc,
     gridSizes,
     preloadViewerImage,
     thumbSrcSet,
@@ -34,6 +35,12 @@ const photoLabel = (photo: Photo) =>
 
 const EAGER_COUNT = 3
 
+// Browsers don't re-pick from srcset on zoom, so detect it ourselves:
+// pinch/trackpad zoom scales the visual viewport, Cmd/Ctrl+ raises devicePixelRatio
+const isZoomedIn = (baseDpr: number) =>
+    (window.visualViewport?.scale ?? 1) > 1.05 ||
+    window.devicePixelRatio > baseDpr
+
 const lightboxButtonSx = {
     color: 'common.white',
     bgcolor: 'rgba(0, 0, 0, 0.45)',
@@ -43,8 +50,11 @@ const lightboxButtonSx = {
 const Photography = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(null)
     const [loadedTiles, setLoadedTiles] = useState<Set<number>>(() => new Set())
+    const [fullSizeName, setFullSizeName] = useState<string | null>(null)
+    const baseDpr = useRef(window.devicePixelRatio)
     const isOpen = openIndex !== null
     const current = isOpen ? photos[openIndex] : null
+    const showFullSize = current !== null && current.name === fullSizeName
 
     const markTileLoaded = (index: number) => {
         setLoadedTiles((current) => {
@@ -74,6 +84,23 @@ const Photography = () => {
         return () => window.removeEventListener('keydown', onKey)
     }, [isOpen, step])
 
+    useEffect(() => {
+        if (openIndex === null) return
+        const { name } = photos[openIndex]
+        const upgradeIfZoomed = () => {
+            if (isZoomedIn(baseDpr.current)) setFullSizeName(name)
+        }
+        upgradeIfZoomed()
+        window.visualViewport?.addEventListener('resize', upgradeIfZoomed)
+        window.addEventListener('resize', upgradeIfZoomed)
+        return () => {
+            window.visualViewport?.removeEventListener(
+                'resize',
+                upgradeIfZoomed
+            )
+            window.removeEventListener('resize', upgradeIfZoomed)
+        }
+    }, [openIndex])
 
     // Fetch the previous and next photos in the background so stepping through is instant
     useEffect(() => {
@@ -324,14 +351,21 @@ const Photography = () => {
                                 display: 'contents',
                             }}
                         >
-                            <source
-                                type='image/avif'
-                                srcSet={avifSrcSet(current.name)}
-                                sizes={viewerSizes(
-                                    current.width,
-                                    current.height
-                                )}
-                            />
+                            {showFullSize ? (
+                                <source
+                                    type='image/avif'
+                                    srcSet={fullSizeSrc(current.name)}
+                                />
+                            ) : (
+                                <source
+                                    type='image/avif'
+                                    srcSet={avifSrcSet(current.name)}
+                                    sizes={viewerSizes(
+                                        current.width,
+                                        current.height
+                                    )}
+                                />
+                            )}
                             <Box
                                 component='img'
                                 src={fallbackSrc(current.name)}

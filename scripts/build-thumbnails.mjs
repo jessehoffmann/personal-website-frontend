@@ -13,7 +13,7 @@ const previewsOutPath = path.resolve(
     '../src/components/Photography/previews.ts'
 )
 
-const THUMB_WIDTHS = [640, 960]
+const THUMB_WIDTHS = [480, 640, 800, 960, 1280]
 const AVIF_QUALITY = 50
 const PREVIEW_WIDTH = 24
 const PREVIEW_WEBP_QUALITY = 20
