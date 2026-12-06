@@ -1,10 +1,16 @@
 // Gallery images live in static/img/photography/gallery, one folder per photo:
-//   <name>/<width>.avif   AVIF q80 4:4:4 at several widths (up to 3840px on the long edge)
-//   <name>/fallback.webp  one 1920px WebP for browsers without AVIF support
+//   <name>/<width>.avif        AVIF q80 for the full-screen viewer
+//   <name>/thumb-<width>.avif  smaller, lower-quality AVIFs for the grid
+//   <name>/fallback.webp       one 1920px WebP for browsers without AVIF
 // Vite fingerprints each file, so they can be cached forever.
 
 const avifFiles = import.meta.glob(
-    '../../static/img/photography/gallery/*/*.avif',
+    '../../static/img/photography/gallery/*/[0-9]*.avif',
+    { eager: true, query: '?url', import: 'default' }
+) as Record<string, string>
+
+const thumbFiles = import.meta.glob(
+    '../../static/img/photography/gallery/*/thumb-*.avif',
     { eager: true, query: '?url', import: 'default' }
 ) as Record<string, string>
 
@@ -15,16 +21,31 @@ const fallbackFiles = import.meta.glob(
 
 type Source = { url: string; width: number }
 
-const avifByName = new Map<string, Source[]>()
-for (const [path, url] of Object.entries(avifFiles)) {
-    const match = path.match(/\/([^/]+)\/(\d+)\.avif$/)
-    if (!match) continue
-    const [, name, width] = match
-    const list = avifByName.get(name) ?? []
-    list.push({ url, width: Number(width) })
-    avifByName.set(name, list)
+const collectByName = (
+    files: Record<string, string>,
+    pattern: RegExp
+): Map<string, Source[]> => {
+    const byName = new Map<string, Source[]>()
+    for (const [path, url] of Object.entries(files)) {
+        const match = path.match(pattern)
+        if (!match) continue
+        const [, name, width] = match
+        const list = byName.get(name) ?? []
+        list.push({ url, width: Number(width) })
+        byName.set(name, list)
+    }
+    byName.forEach((list) => list.sort((a, b) => a.width - b.width))
+    return byName
 }
-avifByName.forEach((list) => list.sort((a, b) => a.width - b.width))
+
+const avifByName = collectByName(
+    avifFiles,
+    /\/([^/]+)\/(\d+)\.avif$/
+)
+const thumbByName = collectByName(
+    thumbFiles,
+    /\/([^/]+)\/thumb-(\d+)\.avif$/
+)
 
 const fallbackByName = new Map<string, string>()
 for (const [path, url] of Object.entries(fallbackFiles)) {
@@ -32,11 +53,20 @@ for (const [path, url] of Object.entries(fallbackFiles)) {
     if (match) fallbackByName.set(match[1], url)
 }
 
-/** `srcset` value listing every AVIF width for a photo. */
-export const avifSrcSet = (name: string) =>
-    (avifByName.get(name) ?? [])
-        .map(({ url, width }) => `${url} ${width}w`)
-        .join(', ')
+const toSrcSet = (sources: Source[] | undefined) =>
+    (sources ?? []).map(({ url, width }) => `${url} ${width}w`).join(', ')
+
+/** `srcset` value listing every full-size AVIF width for a photo. */
+export const avifSrcSet = (name: string) => toSrcSet(avifByName.get(name))
+
+/** `srcset` value listing grid thumbnail AVIFs for a photo. */
+export const thumbSrcSet = (name: string) => toSrcSet(thumbByName.get(name))
+
+/** Largest AVIF for a photo, used once the viewer is zoomed in. */
+export const fullSizeSrc = (name: string) => {
+    const sources = avifByName.get(name)
+    return sources ? sources[sources.length - 1].url : ''
+}
 
 /** Single WebP used as the <img> src for browsers without AVIF. */
 export const fallbackSrc = (name: string) => fallbackByName.get(name) ?? ''

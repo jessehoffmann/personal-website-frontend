@@ -7,7 +7,7 @@ This application was designed as my personal portfolio website. The project demo
 You need the following installed on your computer:
 - Node.js (recommended current LTS)
 
-### macOS 
+### macOS
 
 On macOS, I recommend installing Node.js through `nvm` (Node Version Manager) using Homebrew:
 
@@ -40,10 +40,9 @@ This project uses:
 - React 19
 - TypeScript
 - Vite
-- React Router
-- Material UI (including MUI X Charts)
-- Styled Components + Emotion
-- Formspree + Google reCAPTCHA (for contact form protection)
+- React Router 7
+- Material UI (with Emotion)
+- Formspree (for contact form submissions)
 
 Additional development commands:
 
@@ -65,16 +64,21 @@ npm run lint:fix
 
 # Format files
 npm run format
+
+# Rebuild photography grid thumbnails and LQIP previews
+npm run thumbs
 ```
 
 ## Features
 
-- Multi-page portfolio layout (`Home`, `About`, `Skills`, and `Contact`)
-- Featured project cards with external links and project details
-- Skills section with chart visualization and category filtering
-- Responsive navigation with mobile menu behavior
-- Contact form integration with Formspree and reCAPTCHA validation
-- Custom styling and reusable UI components throughout the app
+- Multi-page portfolio layout (`Home`, `About`, `Experience`, `Skills`, `Photography`, and `Contact`)
+- Leadership case studies with measured outcomes
+- Skills section covering leadership and technical areas
+- Photography gallery with responsive AVIF thumbnails and a full-screen viewer
+- Responsive navigation with a mobile drawer menu
+- Contact form integration with Formspree and a honeypot field
+- Per-page document metadata for search and social previews
+- Not-found page for unknown routes
 
 ## Deployment
 
@@ -92,4 +96,12 @@ To create a production build:
 npm run build
 ```
 
-This generates an optimized `build` directory ready for production deployment
+This generates an optimized `build` directory ready for production deployment.
+
+### SPA rewrite rule
+
+Because this is a client-side React Router app, Amplify needs a rewrite so deep links like `/about` serve `index.html`. In the Amplify console, under **Hosting → Rewrites and redirects**, add:
+
+| Source | Target | Type |
+| --- | --- | --- |
+| `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|jpeg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp\|avif\|pdf\|xml)$)([^.]+$)/>` | `/index.html` | `200` (Rewrite) |

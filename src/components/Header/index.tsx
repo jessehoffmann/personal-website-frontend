@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React from 'react'
 import { Link, useLocation } from 'react-router'
 import { useTheme } from '@mui/material/styles'
 
@@ -13,7 +13,7 @@ import {
     HeaderLinks,
     HeaderNav,
     HeaderTitle,
-    mobileNavMaxWidthPx,
+    MobileMenuSlot,
     MonogramImage,
     StickyHeader,
 } from './styled'
@@ -29,67 +29,49 @@ const navLinks = [
 const Header: React.FC = () => {
     const theme = useTheme()
     const location = useLocation()
-    const [windowDimension, setWindowDimension] = useState<number | null>(null)
-
-    useEffect(() => {
-        setWindowDimension(window.innerWidth)
-    }, [])
-
-    const handleResize = useCallback(() => {
-        setWindowDimension(window.innerWidth)
-    }, [])
-
-    useEffect(() => {
-        window.addEventListener('resize', handleResize)
-        return () => window.removeEventListener('resize', handleResize)
-    }, [handleResize])
-
-    const isMobile =
-        windowDimension !== null && windowDimension <= mobileNavMaxWidthPx
-
     return (
         <StickyHeader>
             <HeaderContent>
                 <Brand>
-                    <BrandLink to='/' $hoverColor={theme.palette.primary.light}>
+                    <BrandLink to='/'>
                         <MonogramImage src={Logo} alt='' />
-                        <HeaderTitle $color={theme.palette.primary.main}>
+                        <HeaderTitle className='header-title'>
                             Jesse Thomas Hoffmann
                         </HeaderTitle>
                     </BrandLink>
                 </Brand>
 
-                {isMobile ? (
+                <MobileMenuSlot>
                     <MobileMenu />
-                ) : (
-                    <HeaderNav aria-label='Primary'>
-                        <HeaderLinkList>
-                            {navLinks.map((item) => {
-                                const active = location.pathname === item.to
-                                return (
-                                    <HeaderLinks key={item.to}>
-                                        <Link
-                                            to={item.to}
-                                            aria-current={
-                                                active ? 'page' : undefined
-                                            }
-                                            style={
-                                                active
-                                                    ? {
-                                                          fontWeight: 600,
-                                                          borderBottom: `2px solid ${theme.palette.primary.main}`,
-                                                      }
-                                                    : undefined
-                                            }
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    </HeaderLinks>
-                                )
-                            })}
-                        </HeaderLinkList>
-                    </HeaderNav>
-                )}
+                </MobileMenuSlot>
+
+                <HeaderNav aria-label='Primary'>
+                    <HeaderLinkList>
+                        {navLinks.map((item) => {
+                            const active = location.pathname === item.to
+                            return (
+                                <HeaderLinks key={item.to}>
+                                    <Link
+                                        to={item.to}
+                                        aria-current={
+                                            active ? 'page' : undefined
+                                        }
+                                        style={
+                                            active
+                                                ? {
+                                                      fontWeight: 600,
+                                                      borderBottom: `2px solid ${theme.palette.primary.main}`,
+                                                  }
+                                                : undefined
+                                        }
+                                    >
+                                        {item.label}
+                                    </Link>
+                                </HeaderLinks>
+                            )
+                        })}
+                    </HeaderLinkList>
+                </HeaderNav>
             </HeaderContent>
         </StickyHeader>
     )

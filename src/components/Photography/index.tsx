@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 import {
     Box,
     Button,
@@ -22,13 +22,24 @@ import { photographyIntro, photos, type Photo } from './data'
 import {
     avifSrcSet,
     fallbackSrc,
+    fullSizeSrc,
     gridSizes,
     preloadViewerImage,
+    thumbSrcSet,
     viewerSizes,
 } from './images'
+import galleryPreviews from './previews'
 
 const photoLabel = (photo: Photo) =>
     photo.location ? `${photo.title} · ${photo.location}` : photo.title
+
+const EAGER_COUNT = 3
+
+// Browsers don't re-pick from srcset on zoom, so detect it ourselves:
+// pinch/trackpad zoom scales the visual viewport, Cmd/Ctrl+ raises devicePixelRatio
+const isZoomedIn = (baseDpr: number) =>
+    (window.visualViewport?.scale ?? 1) > 1.05 ||
+    window.devicePixelRatio > baseDpr
 
 const lightboxButtonSx = {
     color: 'common.white',
@@ -38,8 +49,21 @@ const lightboxButtonSx = {
 
 const Photography = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(null)
+    const [loadedTiles, setLoadedTiles] = useState<Set<number>>(() => new Set())
+    const [fullSizeName, setFullSizeName] = useState<string | null>(null)
+    const baseDpr = useRef(window.devicePixelRatio)
     const isOpen = openIndex !== null
     const current = isOpen ? photos[openIndex] : null
+    const showFullSize = current !== null && current.name === fullSizeName
+
+    const markTileLoaded = (index: number) => {
+        setLoadedTiles((current) => {
+            if (current.has(index)) return current
+            const next = new Set(current)
+            next.add(index)
+            return next
+        })
+    }
 
     const close = () => setOpenIndex(null)
     const step = useCallback((delta: number) => {
@@ -59,6 +83,24 @@ const Photography = () => {
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
     }, [isOpen, step])
+
+    useEffect(() => {
+        if (openIndex === null) return
+        const { name } = photos[openIndex]
+        const upgradeIfZoomed = () => {
+            if (isZoomedIn(baseDpr.current)) setFullSizeName(name)
+        }
+        upgradeIfZoomed()
+        window.visualViewport?.addEventListener('resize', upgradeIfZoomed)
+        window.addEventListener('resize', upgradeIfZoomed)
+        return () => {
+            window.visualViewport?.removeEventListener(
+                'resize',
+                upgradeIfZoomed
+            )
+            window.removeEventListener('resize', upgradeIfZoomed)
+        }
+    }, [openIndex])
 
     // Fetch the previous and next photos in the background so stepping through is instant
     useEffect(() => {
@@ -123,7 +165,8 @@ const Photography = () => {
                                 bgcolor: 'grey.200',
                                 textAlign: 'left',
                                 '& img': {
-                                    transition: 'transform 0.4s ease',
+                                    transition:
+                                        'opacity 0.35s ease, transform 0.4s ease',
                                 },
                                 '&:hover img, &.Mui-focusVisible img': {
                                     transform: 'scale(1.03)',
@@ -137,10 +180,24 @@ const Photography = () => {
                                 },
                             }}
                         >
+                            {galleryPreviews[photo.name] && (
+                                <Box
+                                    aria-hidden
+                                    sx={{
+                                        position: 'absolute',
+                                        inset: 0,
+                                        backgroundImage: `url(${galleryPreviews[photo.name]})`,
+                                        backgroundSize: 'cover',
+                                        backgroundPosition: 'center',
+                                        filter: 'blur(16px)',
+                                        transform: 'scale(1.1)',
+                                    }}
+                                />
+                            )}
                             <picture>
                                 <source
                                     type='image/avif'
-                                    srcSet={avifSrcSet(photo.name)}
+                                    srcSet={thumbSrcSet(photo.name)}
                                     sizes={gridSizes}
                                 />
                                 <Box
@@ -152,12 +209,20 @@ const Photography = () => {
                                     alt={photo.alt}
                                     width={photo.width}
                                     height={photo.height}
-                                    loading='lazy'
+                                    loading={
+                                        index < EAGER_COUNT ? 'eager' : 'lazy'
+                                    }
+                                    fetchPriority={
+                                        index < EAGER_COUNT ? 'high' : undefined
+                                    }
                                     decoding='async'
+                                    onLoad={() => markTileLoaded(index)}
                                     sx={{
+                                        position: 'relative',
                                         display: 'block',
                                         width: '100%',
                                         height: 'auto',
+                                        opacity: loadedTiles.has(index) ? 1 : 0,
                                     }}
                                 />
                             </picture>
@@ -286,14 +351,21 @@ const Photography = () => {
                                 display: 'contents',
                             }}
                         >
-                            <source
-                                type='image/avif'
-                                srcSet={avifSrcSet(current.name)}
-                                sizes={viewerSizes(
-                                    current.width,
-                                    current.height
-                                )}
-                            />
+                            {showFullSize ? (
+                                <source
+                                    type='image/avif'
+                                    srcSet={fullSizeSrc(current.name)}
+                                />
+                            ) : (
+                                <source
+                                    type='image/avif'
+                                    srcSet={avifSrcSet(current.name)}
+                                    sizes={viewerSizes(
+                                        current.width,
+                                        current.height
+                                    )}
+                                />
+                            )}
                             <Box
                                 component='img'
                                 src={fallbackSrc(current.name)}

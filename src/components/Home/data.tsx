@@ -28,14 +28,14 @@ export const leadershipHighlights = [
         eyebrow: 'Delivery',
         title: 'Core EMR task management systems',
         summary:
-            'I lead a team of 4–7 engineers shipping biweekly releases for 7 Apollo microservices, holding 99.9% availability and a 95 Apdex score while raising sprint velocity by 25%.',
+            'I lead a team of engineers shipping biweekly releases for 7 Apollo microservices, holding 99.9% availability and a 95 Apdex score while raising sprint velocity by 25%.',
     },
     {
         id: 'case-2',
-        eyebrow: 'Architecture',
+        eyebrow: 'Architecture · Reliability',
         title: 'Real-time event-driven architecture',
         summary:
-            'I designed and led an AWS SNS/SQS fan-out that replaced hourly batch syncs between Tasking and the EMR, bringing user record sync from over an hour to about a second and peak database CPU from 90% to 40%.',
+            'I led an asynchronous AWS SNS/SQS eventing project that replaced hourly batch syncs between Tasking and the EMR, bringing user record sync from over an hour to about a second and peak database CPU from 90% to 40%.',
     },
     {
         id: 'case-3',

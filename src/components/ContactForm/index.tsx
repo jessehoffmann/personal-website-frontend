@@ -4,11 +4,12 @@ import SendIcon from '@mui/icons-material/Send'
 
 type FieldName = 'name' | 'email' | 'message'
 type FieldErrors = Partial<Record<FieldName, string>>
+type FormStatus = '' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const ContactForm = () => {
-    const [status, setStatus] = useState('')
+    const [status, setStatus] = useState<FormStatus>('')
     const [errors, setErrors] = useState<FieldErrors>({})
 
     const clearError = (field: FieldName) => {
@@ -17,8 +18,9 @@ const ContactForm = () => {
         )
     }
 
-    const submitForm = (ev: React.FormEvent) => {
+    const submitForm = async (ev: React.FormEvent) => {
         ev.preventDefault()
+        if (status === 'SUBMITTING' || status === 'SUCCESS') return
 
         const form = ev.target as HTMLFormElement
         const data = new FormData(form)
@@ -36,20 +38,25 @@ const ContactForm = () => {
         setErrors(nextErrors)
         if (Object.keys(nextErrors).length > 0) return
 
-        const xhr = new XMLHttpRequest()
-        xhr.open(form.method, form.action)
-        xhr.setRequestHeader('Accept', 'application/json')
-        xhr.onreadystatechange = () => {
-            if (xhr.readyState !== XMLHttpRequest.DONE) return
-            if (xhr.status === 200) {
+        setStatus('SUBMITTING')
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { Accept: 'application/json' },
+            })
+            if (response.ok) {
                 setStatus('SUCCESS')
                 form.reset()
             } else {
                 setStatus('ERROR')
             }
+        } catch {
+            setStatus('ERROR')
         }
-        xhr.send(data)
     }
+
+    const fieldsDisabled = status === 'SUCCESS' || status === 'SUBMITTING'
 
     return (
         <form
@@ -76,7 +83,7 @@ const ContactForm = () => {
                     sx={{ display: 'none' }}
                 />
                 <TextField
-                    disabled={status === 'SUCCESS'}
+                    disabled={fieldsDisabled}
                     name='name'
                     label='Name'
                     variant='outlined'
@@ -87,7 +94,7 @@ const ContactForm = () => {
                 />
 
                 <TextField
-                    disabled={status === 'SUCCESS'}
+                    disabled={fieldsDisabled}
                     name='email'
                     label='Email'
                     type='email'
@@ -99,7 +106,7 @@ const ContactForm = () => {
                 />
 
                 <TextField
-                    disabled={status === 'SUCCESS'}
+                    disabled={fieldsDisabled}
                     name='message'
                     label='Message'
                     multiline
@@ -119,13 +126,18 @@ const ContactForm = () => {
                         variant='contained'
                         color='primary'
                         size='large'
-                        endIcon={<SendIcon />}
+                        disabled={status === 'SUBMITTING'}
+                        endIcon={
+                            status === 'SUBMITTING' ? undefined : <SendIcon />
+                        }
                         sx={{
                             width: { xs: '100%', sm: 'auto' },
                             alignSelf: { xs: 'stretch', sm: 'flex-start' },
                         }}
                     >
-                        Send message
+                        {status === 'SUBMITTING'
+                            ? 'Sending...'
+                            : 'Send message'}
                     </Button>
                 )}
 

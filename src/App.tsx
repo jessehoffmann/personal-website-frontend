@@ -1,14 +1,15 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { Box } from '@mui/material'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes } from 'react-router'
 
 // pages
 import Home from './components/Home'
-import About from './components/About'
-import Contact from './components/Contact'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
-import Photography from './components/Photography'
+const About = lazy(() => import('./components/About'))
+const Contact = lazy(() => import('./components/Contact'))
+const Skills = lazy(() => import('./components/Skills'))
+const Experience = lazy(() => import('./components/Experience'))
+const Photography = lazy(() => import('./components/Photography'))
+const NotFound = lazy(() => import('./components/NotFound'))
 
 // components
 import Header from './components/Header'
@@ -36,14 +37,23 @@ const App: React.FC = () => {
             >
                 <Header />
                 <Box sx={{ flex: '1 1 auto', width: '100%' }}>
-                    <Routes>
-                        <Route path='/about' element={<About />} />
-                        <Route path='/experience' element={<Experience />} />
-                        <Route path='/contact' element={<Contact />} />
-                        <Route path='/' element={<Home />} />
-                        <Route path='/skills' element={<Skills />} />
-                        <Route path='/photography' element={<Photography />} />
-                    </Routes>
+                    <Suspense fallback={null}>
+                        <Routes>
+                            <Route path='/about' element={<About />} />
+                            <Route
+                                path='/experience'
+                                element={<Experience />}
+                            />
+                            <Route path='/contact' element={<Contact />} />
+                            <Route path='/' element={<Home />} />
+                            <Route path='/skills' element={<Skills />} />
+                            <Route
+                                path='/photography'
+                                element={<Photography />}
+                            />
+                            <Route path='*' element={<NotFound />} />
+                        </Routes>
+                    </Suspense>
                 </Box>
                 <Footer />
             </Box>
