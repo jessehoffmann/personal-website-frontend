@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 import {
     Box,
     Button,
@@ -10,7 +10,6 @@ import {
     Typography,
 } from '@mui/material'
 
-import Headshot from '../../static/img/jesse-thomas-hoffmann.jpg'
 import DeschutesFrost from '../../static/img/photography/deschutes-frost.webp'
 import { deschutesFrostPreview } from '../../static/img/previews'
 import PageColumn from '../PageColumn'
@@ -56,8 +55,10 @@ const About = () => {
                         >
                             <Box
                                 component='img'
-                                src={Headshot}
-                                alt='Jesse Thomas Hoffmann'
+                                src='/jesse-thomas-hoffmann.jpg'
+                                alt='Jesse Thomas Hoffmann, software engineering leader'
+                                width={960}
+                                height={1200}
                                 sx={{
                                     gridColumn: 1,
                                     gridRow: { xs: 1, sm: '1 / span 2' },

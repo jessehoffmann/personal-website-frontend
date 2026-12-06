@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 
 const siteName = 'Jesse Thomas Hoffmann'
 const siteUrl = 'https://jessehoffmann.com'
@@ -37,6 +37,11 @@ const pages: Record<string, { title: string; description: string }> = {
     },
 }
 
+const notFoundPage = {
+    title: `Page not found | ${siteName}`,
+    description: 'That page does not exist on jessehoffmann.com.',
+}
+
 const setAttr = (selector: string, attr: string, value: string) => {
     document.querySelector(selector)?.setAttribute(attr, value)
 }
@@ -45,8 +50,9 @@ const DocumentMeta = () => {
     const { pathname } = useLocation()
 
     useEffect(() => {
-        const page = pages[pathname] ?? pages['/']
-        const url = `${siteUrl}${pages[pathname] ? pathname : '/'}`
+        const known = pages[pathname]
+        const page = known ?? notFoundPage
+        const url = `${siteUrl}${known ? pathname : '/'}`
 
         document.title = page.title
         setAttr('meta[name="description"]', 'content', page.description)

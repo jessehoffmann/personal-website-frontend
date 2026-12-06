@@ -1,6 +1,6 @@
 import React from 'react'
 import { Box } from '@mui/material'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes } from 'react-router'
 
 // pages
 import Home from './components/Home'
@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Photography from './components/Photography'
+import NotFound from './components/NotFound'
 
 // components
 import Header from './components/Header'
@@ -43,6 +44,7 @@ const App: React.FC = () => {
                         <Route path='/' element={<Home />} />
                         <Route path='/skills' element={<Skills />} />
                         <Route path='/photography' element={<Photography />} />
+                        <Route path='*' element={<NotFound />} />
                     </Routes>
                 </Box>
                 <Footer />
