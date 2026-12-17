@@ -13,14 +13,20 @@ import {
 } from '@mui/material'
 import { useTheme } from '@mui/material/styles'
 
-import { leadershipContext, projectsList } from '../Home/data'
 import PageColumn from '../PageColumn'
 import PageHeader from '../PageHeader'
 import SectionHeading from '../SectionHeading'
 import resumePdf from '../../static/Jesse_Thomas_Hoffmann_Resume.pdf'
 import Seattle from '../../static/img/photography/seattle.webp'
 import { seattlePreview } from '../../static/img/previews'
-import { caseStudies, howILead, timeline } from './data'
+import {
+    caseStudies,
+    howILead,
+    leadershipContext,
+    projectsList,
+    proofPoints,
+    timeline,
+} from './data'
 
 const StudyParagraph = ({ label, text }: { label: string; text: string }) => (
     <Typography variant='body1'>
@@ -118,6 +124,61 @@ const CaseStudyCard = ({ study }: { study: (typeof caseStudies)[number] }) => {
     )
 }
 
+const ProofPoints = () => (
+    <Card sx={{ p: { xs: 2.5, sm: 4 } }}>
+        <Stack
+            divider={<Divider />}
+            sx={{ display: { xs: 'flex', sm: 'none' } }}
+        >
+            {proofPoints.map((point) => (
+                <Stack
+                    key={point.label}
+                    direction='row'
+                    spacing={2}
+                    sx={{ alignItems: 'center', py: 1.5 }}
+                >
+                    <Typography
+                        color='primary'
+                        sx={{
+                            width: 104,
+                            flexShrink: 0,
+                            fontSize: 30,
+                            fontWeight: 300,
+                            lineHeight: 1.1,
+                        }}
+                    >
+                        {point.value}
+                    </Typography>
+                    <Typography variant='body2' color='text.secondary'>
+                        {point.label}
+                    </Typography>
+                </Stack>
+            ))}
+        </Stack>
+        <Stack
+            direction='row'
+            useFlexGap
+            spacing={5}
+            sx={{ display: { xs: 'none', sm: 'flex' }, flexWrap: 'wrap' }}
+        >
+            {proofPoints.map((point) => (
+                <Stack
+                    key={point.label}
+                    spacing={0.75}
+                    sx={{ flex: '1 1 200px' }}
+                >
+                    <Typography variant='h2' color='primary'>
+                        {point.value}
+                    </Typography>
+                    <Typography variant='body2' color='text.secondary'>
+                        {point.label}
+                    </Typography>
+                </Stack>
+            ))}
+        </Stack>
+    </Card>
+)
+
 const Experience = () => {
     const location = useLocation()
     const [currentProject, ...earlierProjects] = projectsList
@@ -139,6 +200,7 @@ const Experience = () => {
             />
             <PageColumn sx={{ pt: 5 }}>
                 <Stack spacing={7}>
+                    <ProofPoints />
                     <Box>
                         <SectionHeading>Career Timeline</SectionHeading>
                         <Card

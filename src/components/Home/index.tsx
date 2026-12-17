@@ -4,8 +4,8 @@ import {
     Box,
     Button,
     Card,
+    CardActionArea,
     Divider,
-    Link,
     Stack,
     Typography,
 } from '@mui/material'
@@ -15,7 +15,7 @@ import { fjallabakPreview } from '../../static/img/previews'
 import PageColumn from '../PageColumn'
 import ProgressiveBackground from '../common/ProgressiveBackground'
 import SectionHeading from '../SectionHeading'
-import { hero, leadershipContext, leadershipHighlights, proofPoints } from './data'
+import { exploreLinks, hero } from './data'
 
 const Home = () => {
     return (
@@ -45,7 +45,7 @@ const Home = () => {
                     sx={{
                         position: 'relative',
                         pt: 9,
-                        pb: '148px',
+                        pb: 9,
                     }}
                 >
                     <Stack spacing={2.75} sx={{ color: 'common.white' }}>
@@ -55,7 +55,7 @@ const Home = () => {
                         <Typography
                             variant='h1'
                             color='inherit'
-                            sx={{ maxWidth: { xs: '100%', md: 800 } }}
+                            sx={{ maxWidth: '100%' }}
                         >
                             {hero.headline.map((line) => (
                                 <Box
@@ -67,12 +67,26 @@ const Home = () => {
                                 </Box>
                             ))}
                         </Typography>
-                        <Typography
-                            variant='body1'
-                            color='inherit'
+                        <Stack
+                            spacing={1.5}
                             sx={{ maxWidth: { xs: '100%', md: 620 } }}
                         >
-                            {hero.supporting}
+                            {hero.intro.map((paragraph) => (
+                                <Typography
+                                    key={paragraph}
+                                    variant='body1'
+                                    color='inherit'
+                                >
+                                    {paragraph}
+                                </Typography>
+                            ))}
+                        </Stack>
+                        <Typography
+                            variant='body2'
+                            color='inherit'
+                            sx={{ opacity: 0.8, letterSpacing: '0.02em' }}
+                        >
+                            {hero.summary}
                         </Typography>
                         <Stack
                             direction='row'
@@ -114,128 +128,109 @@ const Home = () => {
                 </PageColumn>
             </ProgressiveBackground>
 
-            <Box sx={{ position: 'relative', zIndex: 1, mt: '-76px' }}>
-                <PageColumn
-                    component={Card}
-                    sx={{
-                        p: { xs: 2.5, sm: 4 },
-                    }}
-                >
-                    <Stack
-                        divider={<Divider />}
-                        sx={{ display: { xs: 'flex', sm: 'none' } }}
-                    >
-                        {proofPoints.map((point) => (
-                            <Stack
-                                key={point.label}
-                                direction='row'
-                                spacing={2}
-                                sx={{ alignItems: 'center', py: 1.5 }}
-                            >
-                                <Typography
-                                    color='primary'
+            <PageColumn sx={{ pt: { xs: 5, sm: 7 }, pb: 2 }}>
+                <Stack spacing={7}>
+                    <Box component='section'>
+                        <SectionHeading>Explore</SectionHeading>
+                        <Stack
+                            direction='row'
+                            useFlexGap
+                            spacing={3}
+                            sx={{ flexWrap: 'wrap' }}
+                        >
+                            {exploreLinks.map((item) => (
+                                <Card
+                                    key={item.to}
                                     sx={{
-                                        width: 104,
-                                        flexShrink: 0,
-                                        fontSize: 30,
-                                        fontWeight: 300,
-                                        lineHeight: 1.1,
+                                        flex: '1 1 260px',
+                                        overflow: 'hidden',
+                                        display: 'flex',
                                     }}
                                 >
-                                    {point.value}
-                                </Typography>
-                                <Typography
-                                    variant='body2'
-                                    color='text.secondary'
-                                >
-                                    {point.label}
-                                </Typography>
-                            </Stack>
-                        ))}
-                    </Stack>
+                                    <CardActionArea
+                                        component={RouterLink}
+                                        to={item.to}
+                                        sx={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'stretch',
+                                            justifyContent: 'flex-start',
+                                        }}
+                                    >
+                                        <Box
+                                            component='img'
+                                            src={item.image}
+                                            alt={item.alt}
+                                            loading='lazy'
+                                            sx={{
+                                                width: '100%',
+                                                height: 180,
+                                                objectFit: 'cover',
+                                                objectPosition:
+                                                    item.imagePosition,
+                                            }}
+                                        />
+                                        <Divider />
+                                        <Stack spacing={1} sx={{ p: 2.5 }}>
+                                            <Typography
+                                                variant='h5'
+                                                component='h3'
+                                            >
+                                                {item.title}
+                                            </Typography>
+                                            <Typography
+                                                variant='body2'
+                                                color='text.secondary'
+                                            >
+                                                {item.description}
+                                            </Typography>
+                                            <Typography
+                                                variant='body2'
+                                                color='primary'
+                                                sx={{ pt: 0.5 }}
+                                            >
+                                                {item.linkLabel}
+                                            </Typography>
+                                        </Stack>
+                                    </CardActionArea>
+                                </Card>
+                            ))}
+                        </Stack>
+                    </Box>
                     <Stack
-                        direction='row'
+                        direction={{ xs: 'column', sm: 'row' }}
                         useFlexGap
-                        spacing={5}
+                        spacing={{ xs: 1.5, sm: 1.75 }}
                         sx={{
-                            display: { xs: 'none', sm: 'flex' },
-                            flexWrap: 'wrap',
+                            alignItems: { xs: 'stretch', sm: 'center' },
+                            justifyContent: { sm: 'center' },
                         }}
                     >
-                        {proofPoints.map((point) => (
-                            <Stack
-                                key={point.label}
-                                spacing={0.75}
-                                sx={{ flex: '1 1 280px' }}
-                            >
-                                <Typography variant='h2' color='primary'>
-                                    {point.value}
-                                </Typography>
-                                <Typography
-                                    variant='body2'
-                                    color='text.secondary'
-                                >
-                                    {point.label}
-                                </Typography>
-                            </Stack>
-                        ))}
+                        <Button
+                            component={RouterLink}
+                            to='/skills'
+                            variant='contained'
+                            size='large'
+                            sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        >
+                            See my skills
+                        </Button>
+                        <Button
+                            component={RouterLink}
+                            to='/contact'
+                            variant='outlined'
+                            size='large'
+                            sx={{
+                                width: { xs: '100%', sm: 'auto' },
+                                color: 'text.primary',
+                                borderColor: 'text.primary',
+                            }}
+                        >
+                            Get in touch
+                        </Button>
                     </Stack>
-                </PageColumn>
-            </Box>
-
-            <Box
-                component='section'
-                sx={{ pt: 9, pb: { xs: 0, sm: 10 } }}
-            >
-                <PageColumn>
-                    <SectionHeading meta={leadershipContext}>
-                        Leadership Highlights
-                    </SectionHeading>
-                    <Stack
-                        direction='row'
-                        useFlexGap
-                        spacing={3}
-                        sx={{ flexWrap: 'wrap' }}
-                    >
-                        {leadershipHighlights.map((highlight) => (
-                            <Card
-                                key={highlight.id}
-                                sx={{
-                                    flex: '1 1 260px',
-                                    p: { xs: 2.5, sm: 4 },
-                                }}
-                            >
-                                <Stack spacing={1.5}>
-                                    <Typography
-                                        variant='overline'
-                                        color='text.secondary'
-                                    >
-                                        {highlight.eyebrow}
-                                    </Typography>
-                                    <Typography variant='h5'>
-                                        {highlight.title}
-                                    </Typography>
-                                    <Typography
-                                        variant='body1'
-                                        color='text.secondary'
-                                    >
-                                        {highlight.summary}
-                                    </Typography>
-                                    <Link
-                                        component={RouterLink}
-                                        to={`/experience#${highlight.id}`}
-                                        color='primary'
-                                        underline='none'
-                                        sx={{ width: 'fit-content' }}
-                                    >
-                                        Read the case study
-                                    </Link>
-                                </Stack>
-                            </Card>
-                        ))}
-                    </Stack>
-                </PageColumn>
-            </Box>
+                </Stack>
+            </PageColumn>
         </main>
     )
 }

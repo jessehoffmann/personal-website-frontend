@@ -8,7 +8,7 @@ const pages: Record<string, { title: string; description: string }> = {
     '/': {
         title: siteName,
         description:
-            'Jesse Thomas Hoffmann is a software engineering leader focused on process, quality, and developer growth.',
+            'Jesse Thomas Hoffmann is a software engineering leader, landscape photographer, and backpacker. Explore his experience, photography, and story.',
     },
     '/about': {
         title: `About | ${siteName}`,

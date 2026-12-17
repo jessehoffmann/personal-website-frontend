@@ -1,97 +1,45 @@
+import Espresso from '../../static/img/espresso.webp'
+import Firefall from '../../static/img/photography/firefall.webp'
+import Seattle from '../../static/img/photography/seattle.webp'
+
 export const hero = {
     eyebrow: 'Software Engineering Leader',
-    headline: ['Process Oriented.', 'Quality Focused.'],
-    supporting:
-        'Full stack engineer turned engineering lead. I pair hands-on architecture experience with a focus on developer growth and smooth delivery.',
+    headline: ['Process oriented.', 'Quality focused.'],
+    intro: [
+        'I’m Jesse, a software engineering lead with experience in the healthcare, electric vehicle, and consumer tech industries. I care about clean systems, smooth delivery, and helping engineers grow.',
+        'Away from work, I’m passionate about backpacking and landscape photography, and I love dialing in the perfect pour-over. I believe great work and a full life go hand in hand, and I bring the same intention to both.',
+    ],
+    summary: '7+ years in engineering · 4 years leading teams',
 }
 
-export const proofPoints = [
+export const exploreLinks = [
     {
-        value: '7+ yrs',
-        label: 'software engineering experience',
-    },
-    {
-        value: '4 yrs',
-        label: 'leading software teams',
-    },
-    {
-        value: '100+',
-        label: 'production releases shipped by my teams',
-    },
-]
-
-export const leadershipContext = 'WebPT · 2021–Present'
-
-export const leadershipHighlights = [
-    {
-        id: 'case-1',
-        eyebrow: 'Delivery',
-        title: 'Core EMR task management systems',
-        summary:
-            'I lead a team of engineers shipping biweekly releases for 7 Apollo microservices, holding 99.9% availability and a 95 Apdex score while raising sprint velocity by 25%.',
-    },
-    {
-        id: 'case-2',
-        eyebrow: 'Architecture · Reliability',
-        title: 'Real-time event-driven architecture',
-        summary:
-            'I led an asynchronous AWS SNS/SQS eventing project that replaced hourly batch syncs between Tasking and the EMR, bringing user record sync from over an hour to about a second and peak database CPU from 90% to 40%.',
-    },
-    {
-        id: 'case-3',
-        eyebrow: 'Quality',
-        title: 'Company-wide BDD and quality standards',
-        summary:
-            'I led shared BDD adoption across 100+ engineers and established 100% API integration coverage on 7 microservices.',
-    },
-]
-
-export const projectsList = [
-    {
-        link: 'https://github.com/jessehoffmann/Personal-Website',
-        title: 'Portfolio',
-        technologies: 'React, React Router, MUI, AWS Amplify, Formspree',
+        title: 'Experience',
+        to: '/experience',
+        image: Seattle,
+        imagePosition: 'center 52%',
+        alt: 'Seattle skyline',
         description:
-            "The website you're looking at right now! This React based website is deployed with AWS Amplify and utilizes the following:",
-        details: [
-            'React Router for page routing',
-            'MUI components for layout and responsive design',
-            'Formspree API for secure emails through the contact page',
-        ],
+            'Teams I’ve led, the results, and how I approach leadership.',
+        linkLabel: 'See my experience',
     },
     {
-        link: 'https://github.com/jessehoffmann/Catalog',
-        title: 'Catalog',
-        technologies: 'Python, Flask, SQLAlchemy, OAuth 2.0',
-        description:
-            'This application was designed for catalog-style record keeping. Features include:',
-        details: [
-            'Runs on vagrant for creating virtual development environment',
-            'Built with Python Flask framework',
-            'Uses SQLAlchemy for object-relational mapping',
-            'Ensures secure user authorization with OAuth 2.0',
-        ],
+        title: 'About',
+        to: '/about',
+        image: Espresso,
+        imagePosition: 'center 32%',
+        alt: 'Jesse Thomas Hoffmann holding a glass of espresso',
+        description: 'Who I am at work and away from it.',
+        linkLabel: 'More about me',
     },
     {
-        link: 'https://github.com/jessehoffmann/Movie-Trailer-Website',
-        title: 'Movie Trailers',
-        technologies: 'Python, HTML, CSS',
+        title: 'Photography',
+        to: '/photography',
+        image: Firefall,
+        imagePosition: 'center 50%',
+        alt: 'Horsetail Fall glowing orange in the setting sun in Yosemite',
         description:
-            "Simple full stack application that uses Python's object-oriented style programming and simple HTML/CSS to display trailers of my favorite movies.",
-    },
-    {
-        link: 'https://github.com/jessehoffmann/Neighborhood-Map',
-        title: 'Map',
-        technologies: 'JavaScript, Knockout.js, jQuery',
-        description:
-            'Javascript application that utilizes Knockout.js features of data-binding and automatic UI refresh. It also takes advantage of Ajax (jQuery) for API requests.',
-    },
-    {
-        link: 'https://github.com/jessehoffmann/oop-applications',
-        title: 'OOP Applications',
-        technologies: 'Java: Blackjack game, expense tracker',
-        description:
-            'Various Java applications utilizing object oriented design principles. Applications include:',
-        details: ['Single player Blackjack game', 'Expense tracker'],
+            'Photos I’ve taken from Iceland to Yosemite and the Pacific coast.',
+        linkLabel: 'View the gallery',
     },
 ]
