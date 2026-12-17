@@ -76,3 +76,70 @@ export const howILead = [
         body: 'I focus on AI-native development, ensuring team adoption of Cursor rules, skills, hooks, and MCP integrations that streamline developer workflows and enforce consistent architectural patterns.',
     },
 ]
+
+export const proofPoints = [
+    {
+        value: '7+ yrs',
+        label: 'software engineering experience',
+    },
+    {
+        value: '4 yrs',
+        label: 'leading software teams',
+    },
+    {
+        value: '100+',
+        label: 'production releases shipped by my teams',
+    },
+]
+
+export const leadershipContext = 'WebPT · 2021–Present'
+
+export const projectsList = [
+    {
+        link: 'https://github.com/jessehoffmann/Personal-Website',
+        title: 'Portfolio',
+        technologies: 'React, React Router, MUI, AWS Amplify, Formspree',
+        description:
+            "The website you're looking at right now! This React based website is deployed with AWS Amplify and utilizes the following:",
+        details: [
+            'React Router for page routing',
+            'MUI components for layout and responsive design',
+            'Formspree API for secure emails through the contact page',
+        ],
+    },
+    {
+        link: 'https://github.com/jessehoffmann/Catalog',
+        title: 'Catalog',
+        technologies: 'Python, Flask, SQLAlchemy, OAuth 2.0',
+        description:
+            'This application was designed for catalog-style record keeping. Features include:',
+        details: [
+            'Runs on vagrant for creating virtual development environment',
+            'Built with Python Flask framework',
+            'Uses SQLAlchemy for object-relational mapping',
+            'Ensures secure user authorization with OAuth 2.0',
+        ],
+    },
+    {
+        link: 'https://github.com/jessehoffmann/Movie-Trailer-Website',
+        title: 'Movie Trailers',
+        technologies: 'Python, HTML, CSS',
+        description:
+            "Simple full stack application that uses Python's object-oriented style programming and simple HTML/CSS to display trailers of my favorite movies.",
+    },
+    {
+        link: 'https://github.com/jessehoffmann/Neighborhood-Map',
+        title: 'Map',
+        technologies: 'JavaScript, Knockout.js, jQuery',
+        description:
+            'Javascript application that utilizes Knockout.js features of data-binding and automatic UI refresh. It also takes advantage of Ajax (jQuery) for API requests.',
+    },
+    {
+        link: 'https://github.com/jessehoffmann/oop-applications',
+        title: 'OOP Applications',
+        technologies: 'Java: Blackjack game, expense tracker',
+        description:
+            'Various Java applications utilizing object oriented design principles. Applications include:',
+        details: ['Single player Blackjack game', 'Expense tracker'],
+    },
+]
